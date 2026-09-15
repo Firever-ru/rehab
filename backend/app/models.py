@@ -53,3 +53,4 @@ class Contacts(Base):
     email = Column(String(200), nullable=False, default="vtoroe.dyhanie.centr@gmail.com")
     vk = Column(String(300), nullable=False, default="https://m.vk.ru/vtoroe_dyhanie_centr")
     instagram = Column(String(200), nullable=False, default="vtoroe_dyhanie_centr")
+    address = Column(String(300), nullable=False, default="Россия, Новосибирская область, Татарск, Пограничная улица, 3/1")

@@ -9,7 +9,7 @@ const DEFAULT_CONTENT = {
   description: 'Помогаем вернуться к устойчивой и самостоятельной жизни.',
   description_2: '',
   description_3: '',
-  quotes: ['Иногда новая жизнь начинается с одного честного решения.'],
+  quotes: [],
   hero_image: null,
   hero_mobile_image: null,
 };
@@ -19,6 +19,7 @@ const DEFAULT_CONTACTS = {
   email: 'vtoroe.dyhanie.centr@gmail.com',
   vk: 'https://m.vk.ru/vtoroe_dyhanie_centr',
   instagram: 'vtoroe_dyhanie_centr',
+  address: '',
 };
 
 function renderParagraphs(text) {
@@ -59,26 +60,31 @@ export default function Home() {
   // On mobile use the complete source photo so it is never additionally cropped.
   // Desktop keeps the existing server-generated 16:9 image unchanged.
   const heroMobileImage = content.hero_source_image || content.hero_mobile_image || heroImage;
-  const quote = content.quotes[quoteIndex] || DEFAULT_CONTENT.quotes[0];
+  const quote = content.quotes[quoteIndex];
   const telHref = `tel:${contacts.phone.replace(/[^\d+]/g, '')}`;
   const instagramUrl = contacts.instagram.startsWith('http')
     ? contacts.instagram
     : `https://instagram.com/${contacts.instagram}`;
+  const mapsUrl = contacts.address
+    ? `https://yandex.ru/maps/?text=${encodeURIComponent(contacts.address)}`
+    : '';
 
 
   return (
     <div id="top" className="page">
       <Header phone={contacts.phone} />
 
-      <section className="quote quote-top">
-        <div>«{quote}»</div>
-        <div className="quote-tags">
-          <span>алкоголизм</span>
-          <span>наркомания</span>
-          <span>игромания</span>
-          <span>зависимость</span>
-        </div>
-      </section>
+      {quote && (
+        <section className="quote quote-top">
+          <div>«{quote}»</div>
+          <div className="quote-tags">
+            <span>алкоголизм</span>
+            <span>наркомания</span>
+            <span>игромания</span>
+            <span>зависимость</span>
+          </div>
+        </section>
+      )}
 
       <section className="hero">
         <picture>
@@ -157,6 +163,11 @@ export default function Home() {
         <div className="contact-list">
           <a href={telHref}>{contacts.phone}</a>
           <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+          {contacts.address && (
+            <a href={mapsUrl} target="_blank" rel="noreferrer">
+              {contacts.address}
+            </a>
+          )}
           <a href={contacts.vk} target="_blank" rel="noreferrer">
             VK · {contacts.vk.replace('https://m.vk.ru/', '')}
           </a>

@@ -76,6 +76,7 @@ class ContactsIn(BaseModel):
     email: str = Field(min_length=3, max_length=200)
     vk: str = Field(max_length=300)
     instagram: str = Field(max_length=200)
+    address: str = Field(default="", max_length=300)
 
 
 class ContactsOut(ContactsIn):

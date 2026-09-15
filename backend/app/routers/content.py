@@ -216,7 +216,9 @@ async def upload_hero_image(
 @router.get("/contacts", response_model=ContactsOut)
 def get_contacts(db: Session = Depends(get_db)):
     row = _get_or_create_contacts(db)
-    return ContactsOut(phone=row.phone, email=row.email, vk=row.vk, instagram=row.instagram)
+    return ContactsOut(
+        phone=row.phone, email=row.email, vk=row.vk, instagram=row.instagram, address=row.address or ""
+    )
 
 
 @router.put("/contacts", response_model=ContactsOut)
@@ -226,5 +228,6 @@ def update_contacts(data: ContactsIn, db: Session = Depends(get_db), admin: str 
     row.email = data.email
     row.vk = data.vk
     row.instagram = data.instagram
+    row.address = data.address
     db.commit()
     return ContactsOut(**data.model_dump())

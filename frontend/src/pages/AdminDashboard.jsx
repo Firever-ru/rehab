@@ -185,7 +185,7 @@ export default function AdminDashboard() {
   const nav = useNavigate();
 
   const [content, setContent] = useState(EMPTY_CONTENT);
-  const [contacts, setContacts] = useState({ phone: '', email: '', vk: '', instagram: '' });
+  const [contacts, setContacts] = useState({ phone: '', email: '', vk: '', instagram: '', address: '' });
   const [applications, setApplications] = useState([]);
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
@@ -486,6 +486,11 @@ export default function AdminDashboard() {
               Instagram
               <input value={contacts.instagram} onChange={(e) => setContacts((c) => ({ ...c, instagram: e.target.value }))} />
               <small className="field-hint">Meta признана экстремистской организацией; её деятельность запрещена на территории РФ.</small>
+            </label>
+            <label>
+              Адрес
+              <input value={contacts.address} onChange={(e) => setContacts((c) => ({ ...c, address: e.target.value }))} />
+              <small className="field-hint">На главной странице адрес будет кликабельным и откроет карты.</small>
             </label>
           </div>
           <button className="gold-button" onClick={saveContacts} disabled={contactsSaving}>

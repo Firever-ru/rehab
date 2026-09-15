@@ -67,6 +67,15 @@ def on_startup():
             if old_column in columns:
                 connection.execute(text(f"ALTER TABLE site_content DROP COLUMN {old_column}"))
 
+        contacts_columns = {column["name"] for column in inspector.get_columns("contacts")}
+        if "address" not in contacts_columns:
+            connection.execute(
+                text(
+                    "ALTER TABLE contacts ADD COLUMN address VARCHAR(300) NOT NULL "
+                    "DEFAULT 'Россия, Новосибирская область, Татарск, Пограничная улица, 3/1'"
+                )
+            )
+
 
 @app.get("/health")
 def health():
