@@ -178,7 +178,20 @@ export default function Home() {
         </div>
       </section>
 
-      <footer>© 2026 «Второе дыхание»</footer>
+      <footer>
+        <div>© 2026 «Второе дыхание»</div>
+        <div className="legal-info">
+          <p>
+            Автономная некоммерческая организация по оказанию социальной поддержки гражданам,
+            страдающим алкогольной и (или) наркотической зависимостью «Второе дыхание»
+          </p>
+          <p className="legal-codes">
+            <span>ИНН 5405517068</span>
+            <span>КПП 540501001</span>
+            <span>ОГРН 1265400027771</span>
+          </p>
+        </div>
+      </footer>
 
       {open && (
         <div

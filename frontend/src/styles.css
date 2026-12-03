@@ -64,6 +64,9 @@ a{text-decoration:none;color:inherit}
 .contact-list a:hover{color:#c4ad84}
 .social-note{display:block;margin-top:10px;color:#8f897d;font-size:9px;line-height:1.5}
 footer{background:#171713;color:#777263;border-top:1px solid #c4ad8425;padding:25px;text-align:center;font-size:10px;letter-spacing:.08em}
+.legal-info{color:#9b9484;max-width:760px;margin:16px auto 0;line-height:1.7}
+.legal-info p{margin:0 0 6px}
+.legal-codes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}
 
 .modal{position:fixed;z-index:50;inset:0;background:#080806aa;display:grid;place-items:center;padding:20px}
 .modal-box{position:relative;background:#eee7d9;max-width:520px;width:100%;padding:45px}
